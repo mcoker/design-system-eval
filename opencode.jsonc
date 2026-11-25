@@ -11,6 +11,28 @@
         { "action": "shell", "resource": "*", "effect": "deny" },
         { "action": "question", "resource": "*", "effect": "deny" }
       ]
+    },
+    "ds-redteam": {
+      "description": "Critiques one design-system proposal and writes exactly one redteam file",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*redteam-*.md", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "deny" },
+        { "action": "grep", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "ds-judge": {
+      "description": "Synthesizes all proposals and critiques into exactly one decision memo",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*decision-memo*.md", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" }
+      ]
     }
   }
 }

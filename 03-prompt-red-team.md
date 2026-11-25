@@ -51,7 +51,9 @@ If you cannot read files, the user will paste both documents.
 
 Write the complete critique to the output path given when you are invoked (for
 example `proposals/redteam-proposal-glm-5-3.md`). Create the file if it does not
-exist.
+exist. Write exactly that one file and nothing else: no decision memo, no score
+table, no ranked comparison of proposals, no synthesis. Comparative judgment is
+a different role, performed by a different agent.
 
 Do not paste the full document into the terminal. Return only the file path and
 a 100-word summary. If you genuinely cannot write files, return the full

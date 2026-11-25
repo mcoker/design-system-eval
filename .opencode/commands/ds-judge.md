@@ -1,6 +1,6 @@
 ---
 description: Synthesize all design-system proposals into a decision memo
-agent: build
+agent: ds-judge
 subagent: true
 ---
 

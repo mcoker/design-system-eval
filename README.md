@@ -18,7 +18,7 @@ short summary.
 | `04-prompt-judge.md` | Prompt to synthesize and score all proposals. |
 | `05-prompt-peer-review.md` | Optional anonymous peer critique before judging. |
 | `06-scorecard.md` | Score matrix template and aggregation rules. |
-| `opencode.jsonc` | Defines the `ds-proposal` agent, which is blocked from reading other proposals. |
+| `opencode.jsonc` | Defines the `ds-proposal`, `ds-redteam`, and `ds-judge` agents and their permission boundaries. |
 | `proposals/` | All outputs. One file per run. |
 
 Commands live in `.opencode/commands/` and are available as `/ds-proposal`,
@@ -216,6 +216,14 @@ table, but doing your own lets you spot where you disagree with the synthesis.
    providers. Do not show either the other's memo.
 8. Do not delete a proposal to free up a judge slot. Proposals carry evidence;
    judges are cheap and replaceable.
+9. Red teams write exactly one file. `/ds-redteam` runs as the `ds-redteam`
+   agent, which cannot question, cannot run shell, cannot enumerate or grep the
+   directory, and can write only files matching `redteam-*.md`. This exists
+   because a red team run once produced an unrequested `decision-memo.md`:
+   having read every proposal, it started synthesizing. Never treat a red-team
+   session's extra output as a judge result.
+10. `/ds-judge` runs as the `ds-judge` agent and can write only
+    `decision-memo*.md`, so it cannot leave stray artifacts either.
 
 ## What to look for
 
