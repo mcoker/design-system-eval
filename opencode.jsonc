@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "ds-proposal": {
+      "description": "Writes an independent design-system proposal and cannot inspect other proposals",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "read", "resource": "proposals/*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "deny" },
+        { "action": "grep", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" }
+      ]
+    }
+  }
+}
