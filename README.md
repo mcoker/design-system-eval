@@ -38,20 +38,37 @@ signal for tier.
 | Claude Sonnet 5.5 | `anthropic/claude-sonnet-5-5` | $2 / $10 | Proposal, red team, fidelity audit |
 | GPT-6.1 Sol | `openai/gpt-6.1-sol` | $2 / $10 | Proposal |
 | GPT-6.2 Astra | `openai/gpt-6.2-astra` | $8 / $40 | Judge (primary) |
-| Claude Fable 5.2 | `anthropic/claude-fable-5-2` | $8 / $40 | Judge (cross-check) |
+| GPT-6.2 Astra Pro | `openai/gpt-6.2-astra-pro` | — | Judge (optional third opinion) |
+| Gemini 4 Neon | `enmaas/gemini-4-neon` | $3 / $15 | Judge (cross-check) |
 
 Three proposals is the minimum for a useful distribution; four or five is
 better. Do not use one model for everything.
 
 Notes:
 
-- The catalog has three providers: `openai`, `anthropic`, and `enmaas` (GLM and
-  DeepSeek). No true fifth family is available, so cross-provider diversity is
-  the practical ceiling.
-- `openai/gpt-6.2-astra-pro` exists as an ID but has no catalog metadata.
-  Verify what it is before relying on it. `openai/gpt-6.2-astra` is the
-  documented frontier entry. Avoid `-fast`, `-ultrafast`, and `-healthcare`
-  variants.
+- **Verify a model before putting it in a run sheet.** Catalog metadata (price,
+  context, release date) describes a model's tier but says nothing about
+  whether the account is entitled to call it. Probe with a one-line
+  `opencode run --model <id>` first. `anthropic/claude-fable-5` and
+  `claude-fable-5-1` look available in `/models` and return HTTP 404 in
+  practice.
+- **Claude is not served by the EnMaaS gateway.** The gateway's model list
+  contains zero Claude models; Claude uses a separate subscription path with a
+  limited catalog. Opus 5.5 and Sonnet 5.5 work there. The Fable line does not.
+- **Gemini 4 is served by the gateway but must be declared** in the global
+  `enmaas` provider in `~/.config/opencode/opencode.json`, otherwise it never
+  appears in `/models`:
+  ```jsonc
+  "gemini-4-neon": {
+    "name": "Gemini 4 Neon",
+    "limit": { "context": 1048576, "output": 65536 }
+  }
+  ```
+- The catalog has three providers: `openai`, `anthropic`, and `enmaas` (GLM,
+  DeepSeek, Gemini). Cross-provider diversity is the practical ceiling.
+- Avoid `-fast`, `-ultrafast`, and `-healthcare` variants. Gemini Neon needs
+  output headroom: its reasoning tokens count against the limit, and a small
+  budget can return empty content.
 
 ## Full run sheet
 
@@ -160,23 +177,30 @@ see the other's memo. The judge must not have authored a proposal or a steelman.
 ```text
 /models  → GPT-6.2 Astra
 /ds-judge final
+```
 
-/models  → Claude Fable 5.2
+Done: `proposals/decision-memo.md` (GPT-6.2 Astra). Next:
+
+```text
+/models  → Gemini 4 Neon
 /ds-judge cross-check
 ```
 
-Outputs: `proposals/decision-memo.md` and
-`proposals/decision-memo-cross-check.md`.
+Output: `proposals/decision-memo-cross-check.md`. A third opinion is available
+from `openai/gpt-6.2-astra-pro` via `/ds-judge third`, though that shares a
+provider with the primary.
 
-Read them side by side:
+Read the memos side by side:
 
 - **Both agree on the recommendation.** The conclusion is robust to judging.
   Ship the memo.
 - **They diverge.** Read the disagreement, not the verdict. It is almost
-  certainly the shadow-DOM split or cost normalization, which the red teams are
-  attacking anyway.
-- **Astra reproduces the GPT-6.1 Sol proposal's framing without engaging the
-  dissent.** Treat it as a heredity artifact and weight Fable's memo more.
+  certainly the light/shadow split or cost normalization, which the red teams
+  are attacking anyway.
+- **A memo reproduces one proposal's framing without engaging the dissent.**
+  Treat it as a heredity artifact and weight the other memo more. The primary
+  memo already separates "evidenced" from "proposed," so reproduce that
+  distinction when comparing.
 
 ### Round 6 — Fidelity audit (optional)
 
