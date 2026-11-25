@@ -135,8 +135,8 @@ four-cycle, so no reviewer reviews its own work:
 
 Outputs: `proposals/redteam-proposal-<name>.md`.
 
-Give each red team two extra targets, because these are where the four
-proposals actually diverge:
+The prompt already directs each red team at the two places the four proposals
+actually diverge:
 
 - The shadow-DOM split: light-DOM-only web components (GLM, DeepSeek) versus two
   native renderers with Lit in shadow DOM (Opus, GPT).

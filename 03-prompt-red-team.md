@@ -26,6 +26,12 @@ If you cannot read files, the user will paste both documents.
 - Quiet requirement smuggling: places where the proposal assumes parity,
   budget, headcount, or a decision the statement says is out of scope.
 - Estimates that are really hopes: no decomposition, no uncertainty range.
+- Cost totals that never separate one-time foundation work from marginal
+  per-component work, which makes estimates across different MVP scopes
+  incomparable. Normalize them before judging the number.
+- A claim that one CSS source serves light DOM and shadow DOM without naming the
+  delivery mechanism (`adoptedStyleSheets`, per-root injection, `::part`, or
+  light-DOM components) and the visual differences that follow.
 
 ## Deliverable
 

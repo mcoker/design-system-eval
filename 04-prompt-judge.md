@@ -17,7 +17,9 @@ If you cannot read files, the user will paste the contents.
 
 1. Extract each proposal's recommendation, unit of unification, and confidence.
 2. Score each proposal against the rubric, using only the evidence its author
-   provided. Do not reward confident tone.
+   provided. Do not reward confident tone. Before comparing costs, separate
+   one-time foundation work from marginal per-component work; totals over
+   different MVP scopes are not comparable.
 3. Separate:
    - **Agreement** — recommendations or claims multiple reviewers reached
      independently. This is your confidence signal.
