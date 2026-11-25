@@ -1,6 +1,1 @@
 .DS_Store
-
-# Agent run outputs are local working artifacts.
-# Remove these two lines if you want to commit proposals.
-proposals/*.md
-!proposals/README.md
