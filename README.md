@@ -26,18 +26,32 @@ Commands live in `.opencode/commands/` and are available as `/ds-proposal`,
 
 ## Models
 
-Select these with `/models` before each run. Exact IDs, as configured:
+Select these with `/models` before each run. Exact IDs, as configured. Prices
+are per million tokens (input / output) and are the provider's own positioning
+signal for tier.
 
-| Display name | Model ID | Use |
-| --- | --- | --- |
-| GLM 5.3 | `enmaas/rits/zai-org/glm-5-3` | Proposal |
-| DeepSeek V4.1 Flash | `enmaas/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017` | Proposal, red team |
-| Claude Opus 5.5 | `anthropic/claude-opus-5-5` | Proposal, judge |
-| Claude Sonnet 5.5 | `anthropic/claude-sonnet-5-5` | Proposal, red team |
-| GPT-5.6 | `openai/gpt-5.6` | Optional fifth proposal |
+| Display name | Model ID | Price | Use |
+| --- | --- | --- | --- |
+| GLM 5.3 | `enmaas/rits/zai-org/glm-5-3` | — | Proposal, red team |
+| DeepSeek V4.1 Flash | `enmaas/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017` | — | Proposal, red team |
+| Claude Opus 5.5 | `anthropic/claude-opus-5-5` | $4 / $20 | Proposal, red team |
+| Claude Sonnet 5.5 | `anthropic/claude-sonnet-5-5` | $2 / $10 | Proposal, red team, fidelity audit |
+| GPT-6.1 Sol | `openai/gpt-6.1-sol` | $2 / $10 | Proposal |
+| GPT-6.2 Astra | `openai/gpt-6.2-astra` | $8 / $40 | Judge (primary) |
+| Claude Fable 5.2 | `anthropic/claude-fable-5-2` | $8 / $40 | Judge (cross-check) |
 
 Three proposals is the minimum for a useful distribution; four or five is
 better. Do not use one model for everything.
+
+Notes:
+
+- The catalog has three providers: `openai`, `anthropic`, and `enmaas` (GLM and
+  DeepSeek). No true fifth family is available, so cross-provider diversity is
+  the practical ceiling.
+- `openai/gpt-6.2-astra-pro` exists as an ID but has no catalog metadata.
+  Verify what it is before relying on it. `openai/gpt-6.2-astra` is the
+  documented frontier entry. Avoid `-fast`, `-ultrafast`, and `-healthcare`
+  variants.
 
 ## Full run sheet
 
@@ -46,6 +60,9 @@ maximum independence. Each command writes to `proposals/` and returns the path
 plus a short summary.
 
 ### Round 1 — Proposals
+
+Already run. These four produced comparable proposals against the current
+problem statement:
 
 ```text
 /models  → GLM 5.3
@@ -57,55 +74,74 @@ plus a short summary.
 /models  → Claude Opus 5.5
 /ds-proposal claude-opus-5-5
 
+/models  → GPT-6.1 Sol
+/ds-proposal gpt-sol-6-1
+```
+
+Outputs: `proposals/proposal-glm-5-3.md`,
+`proposal-deepseek-v4-1-flash.md`, `proposal-claude-opus-5-5.md`,
+`proposal-gpt-sol-6-1.md`.
+
+Optional additional runs, only if you want more spread:
+
+```text
 /models  → Claude Sonnet 5.5
 /ds-proposal claude-sonnet-5-5
 
-# Optional fifth run
-/models  → GPT-5.6
-/ds-proposal gpt-5-6
+/models  → GPT-6.2 Astra
+/ds-proposal gpt-astra-6-2
 ```
 
-Outputs: `proposals/proposal-glm-5-3.md`, `proposal-deepseek-v4-1-flash.md`,
-`proposal-claude-opus-5-5.md`, `proposal-claude-sonnet-5-5.md`,
-`proposal-gpt-5-6.md`.
+Do not add a fifth and sixth proposal casually. Each one costs a judge slot:
+whoever authors a proposal is disqualified from judging.
 
 ### Round 2 — Steelman (optional)
 
-One option per agent, ideally not the option its proposal favored. Use the
-option numbers from the statement (`option-1`, `option-2`, `option-3`).
+The value here is arguing the options the proposals rejected. All four
+proposals converge on Option 3, so a steelman of Option 3 tells you nothing.
+Use the option names from the statement (`option-1`, `option-2`, `option-3`).
 
 ```text
-/models  → GLM 5.3
-/ds-steelman option-1 glm-5-3
-
 /models  → DeepSeek V4.1 Flash
 /ds-steelman option-2 deepseek-v4-1-flash
 
-/models  → Claude Opus 5.5
-/ds-steelman option-3 claude-opus-5-5
+/models  → GLM 5.3
+/ds-steelman option-1 glm-5-3
 ```
 
 Outputs: `proposals/steelman-<option>-<model>.md`.
 
+Never assign a steelman to a model you intend to use as judge. Writing one
+gives it a prior, which is exactly what the judge must not have.
+
 ### Round 3 — Red teams (cross-model)
 
-Each proposal is reviewed by a different model than its author.
+Each proposal is reviewed by a model that did not write it. This mapping is a
+four-cycle, so no reviewer reviews its own work:
 
 ```text
-/models  → DeepSeek V4.1 Flash
-/ds-redteam proposals/proposal-glm-5-3.md
-
 /models  → Claude Opus 5.5
-/ds-redteam proposals/proposal-deepseek-v4-1-flash.md
+/ds-redteam proposals/proposal-gpt-sol-6-1.md
+
+/models  → DeepSeek V4.1 Flash
+/ds-redteam proposals/proposal-claude-opus-5-5.md
 
 /models  → GLM 5.3
-/ds-redteam proposals/proposal-claude-sonnet-5-5.md
+/ds-redteam proposals/proposal-deepseek-v4-1-flash.md
 
 /models  → Claude Sonnet 5.5
-/ds-redteam proposals/proposal-claude-opus-5-5.md
+/ds-redteam proposals/proposal-glm-5-3.md
 ```
 
 Outputs: `proposals/redteam-proposal-<name>.md`.
+
+Give each red team two extra targets, because these are where the four
+proposals actually diverge:
+
+- The shadow-DOM split: light-DOM-only web components (GLM, DeepSeek) versus two
+  native renderers with Lit in shadow DOM (Opus, GPT).
+- Estimates that never separate one-time foundation cost from marginal
+  per-component cost, making the MVP totals incomparable.
 
 ### Round 4 — Peer review (optional)
 
@@ -118,14 +154,42 @@ Output: `proposals/peer-review-glm-5-3.md`.
 
 ### Round 5 — Judge
 
-Use the strongest reasoning model and a fresh session.
+Two frontier judges from different providers, in separate sessions. Neither may
+see the other's memo. The judge must not have authored a proposal or a steelman.
 
 ```text
-/models  → Claude Opus 5.5
+/models  → GPT-6.2 Astra
 /ds-judge final
+
+/models  → Claude Fable 5.2
+/ds-judge cross-check
 ```
 
-Output: `proposals/decision-memo.md`.
+Outputs: `proposals/decision-memo.md` and
+`proposals/decision-memo-cross-check.md`.
+
+Read them side by side:
+
+- **Both agree on the recommendation.** The conclusion is robust to judging.
+  Ship the memo.
+- **They diverge.** Read the disagreement, not the verdict. It is almost
+  certainly the shadow-DOM split or cost normalization, which the red teams are
+  attacking anyway.
+- **Astra reproduces the GPT-6.1 Sol proposal's framing without engaging the
+  dissent.** Treat it as a heredity artifact and weight Fable's memo more.
+
+### Round 6 — Fidelity audit (optional)
+
+A cheap, literal pass. Sonnet 5.5 is well suited to this and not to judging.
+
+```text
+/models  → Claude Sonnet 5.5
+/ds-judge fidelity-audit
+```
+
+Give it one job: check the memo's score table and claims against what each
+proposal actually said, and flag anything in the memo that is not supported by
+the inputs. It must not issue a verdict.
 
 ## Scoring
 
@@ -144,6 +208,14 @@ table, but doing your own lets you spot where you disagree with the synthesis.
 4. Vary option order across agents, or relabel options A/B/C, to cancel order
    bias.
 5. Do not tell agents which option you expect to win.
+6. The judge must not have authored a proposal or a steelman. Prefer a
+   different provider from every author. With the current catalog, "did not
+   author" is the achievable rule; "different family" is not, because only
+   three providers exist.
+7. Two judges beat one, provided they are independent sessions from different
+   providers. Do not show either the other's memo.
+8. Do not delete a proposal to free up a judge slot. Proposals carry evidence;
+   judges are cheap and replaceable.
 
 ## What to look for
 
@@ -155,6 +227,8 @@ table, but doing your own lets you spot where you disagree with the synthesis.
   That is pattern-matching.
 - The "unit of unification" answer is the sharpest discriminator. An agent that
   cannot answer it is hand-waving.
+- Compare costs only after separating one-time foundation work from marginal
+  per-component work. Totals across different MVP scopes are not comparable.
 
 ## Using the prompts outside OpenCode
 

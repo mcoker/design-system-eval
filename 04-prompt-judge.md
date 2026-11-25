@@ -50,8 +50,10 @@ to break a tie.
 
 ## Where to write your output
 
-Write the complete memo to `proposals/decision-memo.md`. Create the file if it
-does not exist.
+Write the complete memo to the output path given when you are invoked (for
+example `proposals/decision-memo.md` or `proposals/decision-memo-cross-check.md`).
+Create the file if it does not exist. Do not overwrite an existing memo from a
+different run.
 
 Do not paste the full document into the terminal. Return only the file path and
 a 150-word summary. If you genuinely cannot write files, return the full memo as
