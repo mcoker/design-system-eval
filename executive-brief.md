@@ -3,7 +3,7 @@
 **Prepared for:** Leadership review
 **Date:** 25 November 2026
 **Ask:** Approve a four-week proof, not the full build.
-**Source materials:** https://github.com/mcoker/design-system-eval (private — ask Michael Coker for access)
+**Source materials:** https://github.com/mcoker/design-system-eval (private repository; reviewers have been granted access)
 
 ---
 
