@@ -225,6 +225,19 @@ table, but doing your own lets you spot where you disagree with the synthesis.
 10. `/ds-judge` runs as the `ds-judge` agent and can write only
     `decision-memo*.md`, so it cannot leave stray artifacts either.
 
+## Known model tics
+
+Observed once or twice per model in this run. Not general claims about the
+models; check whether they recur before trusting the label.
+
+| Model | Observed | How to handle |
+| --- | --- | --- |
+| Claude Sonnet 5.5 | Claims light DOM means "no slots, composition via manual projection, `<slot>` polyfilling." `<slot>` is inert outside a shadow root, and light-DOM composition is ordinary nesting, so this overstates the cost of light DOM and tilts toward shadow DOM. | Discount that objection to its real core: host CSS leaks in and encapsulation is lost. |
+| DeepSeek V4.1 Flash | Argues both sides of multi-major custom elements depending on role: rejects the coexistence claim when red-teaming, asserts it when steelmanning Option 2. | Read its advocacy and its critique as separate documents; do not let one launder the other. |
+| GLM 5.3 | Reliable at catching arithmetic and internal contradictions. Can inflate ratios: called 22–32 engineer-weeks "a quarter" of a 51-week option. | Trust the inconsistencies it finds; recheck the multipliers. |
+| Claude Opus 5.5 | Produces the most complete structure, and the most internally inconsistent cost models (prices templates at 60% of component effort while its sensitivity table stakes the recommendation on 10–20%). | Read its §7 tables against its §9 assumptions before accepting a score. |
+| All models | Ignore stated word limits by 0–47%. | Cosmetic; do not re-run over length alone. |
+
 ## What to look for
 
 - **Convergence** on a recommendation is a confidence signal, not proof.
@@ -237,6 +250,8 @@ table, but doing your own lets you spot where you disagree with the synthesis.
   cannot answer it is hand-waving.
 - Compare costs only after separating one-time foundation work from marginal
   per-component work. Totals across different MVP scopes are not comparable.
+- Treat steelman cost figures as advocacy, not estimates. Compare only
+  decomposed costs from proposals and red teams.
 
 ## Using the prompts outside OpenCode
 
