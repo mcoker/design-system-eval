@@ -50,7 +50,9 @@ The trade-off is honest: shadow DOM hides a component's internals, so customizat
 
 HTML and CSS stay, and stay first-class. A stylesheet that a team can use with its own markup is genuinely valuable, and we should not give it up.
 
-What changes is the promise. CSS covers static content and controls the browser already knows how to behave: buttons, inputs, details, dialogs. Interactive widgets that need custom keyboard behavior, such as tabs, menus, and comboboxes, are delivered as components rather than as CSS you wire up yourself. That is a narrower promise, and we should state it out loud rather than let people discover it.
+What changes is what the CSS layer promises on its own. A stylesheet can fully serve content and the controls the browser already implements: buttons, inputs, details, dialogs. It cannot give a team tabs, menus, or comboboxes, because those depend on keyboard and focus logic the browser does not provide. The stylesheet can style that markup, but the behavior has to come from a component.
+
+This is not a classification of what ships. Every component ships all three ways: plain HTML and CSS, web component, and React. The narrower promise is only about the stylesheet used alone, with a team's own markup and its own JavaScript. We should say that out loud rather than let people discover it.
 
 ## Why not web components only
 
