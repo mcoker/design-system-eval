@@ -62,19 +62,15 @@ The problem is what the split leaves out.
 
 **It has no React output.** OSC is the largest product, but it is not the only React application that will want to stay on React. Under a web-components-only system, every one of those teams either never joins Felt or copies it and maintains a fork. A design system that its largest consumers cannot adopt is not a unified system.
 
-**It gives up HTML and CSS.** Shadow DOM protects a component's internals, but it also puts the styling inside the component, where a team that writes its own markup cannot reach it. That costs three things. Teams already use HTML and CSS today and could keep using it with no rewrite. RHDS consumers want it, and it serves them: a stylesheet renders on the server, adds no component runtime, and does not shift the page while JavaScript loads. And PatternFly has a long, proven history of shipping HTML and CSS, which makes it the least speculative thing in this discussion.
+**It gives up HTML and CSS.** Shadow DOM protects a component's internals, but it also puts the styling inside the component, where a team that writes its own markup cannot reach it. That costs three things. Teams already use HTML and CSS today and could keep using it with no rewrite. RHDS consumers want it, and it serves them: a stylesheet renders on the server, adds no component runtime, and does not shift the page while JavaScript loads. And PatternFly has a long, proven history of shipping HTML and CSS, which makes it one of the least speculative things in this discussion.
 
 **It is a second RHDS.** A web-components-only system that follows RHDS's architecture, with adjustments, is hard to tell apart from RHDS with a new name. If that is the intent, it should be said plainly. If it is not, the two systems need a shared foundation, and that foundation is what this proposal builds.
 
-## The one decision that is yours
+## Considerations
 
-**Does the keyboard, focus, and screen-reader code have to be written once and used by all three versions, or is writing it more than once acceptable?**
+This design assumes that writing the keyboard, focus, and screen-reader logic more than once per component is a cost worth removing. If that duplication is acceptable, two libraries sharing only tokens is a legitimate and cheaper option, and should be compared on its own terms rather than dismissed.
 
-A practical way to answer it: when the same keyboard bug shows up in three places, is fixing it three times acceptable?
-
-If the answer is yes, then two libraries sharing only tokens is a legitimate and much cheaper answer, and should be compared honestly rather than dismissed. If the answer is no, the plan above follows, because that is the only way to prove the single copy is achievable.
-
-That is a business call, not a technical one, and it changes the answer more than any architecture detail.
+Whether the duplication is worth removing is a business question rather than an architectural one, and it changes the recommendation more than any technical detail does.
 
 ## What we are not doing
 
