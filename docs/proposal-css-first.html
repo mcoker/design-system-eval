@@ -3,7 +3,8 @@ body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-siz
 h1 { font-size: 20pt; color: #1F3864; margin: 0 0 6pt 0; line-height: 1.2; }
 h2 { font-size: 12.5pt; color: #2F5496; margin: 16pt 0 4pt 0; border-bottom: 0.5pt solid #d0d0d0; padding-bottom: 2pt; }
 p { margin: 0 0 7pt 0; } p.n { margin: 0 0 5pt 0; padding-left: 14pt; text-indent: -14pt; }
-ul { margin: 0 0 8pt 0; padding-left: 16pt; } li { margin: 0 0 4pt 0; }</style></head><body><h1>Proposal: One Foundation, Three Ways to Consume It</h1>
+ul { margin: 0 0 8pt 0; padding-left: 16pt; } li { margin: 0 0 4pt 0; }
+a { color: #2F5496; }</style></head><body><h1>Proposal: One Foundation, Three Ways to Consume It</h1>
 <p>Prepared for leadership review on 1 December 2026.</p>
 <h2>The recommendation</h2>
 <p>Build one shared foundation, and let each delivery model be a thin layer on top of it. The foundation is four things: one set of design tokens, one stylesheet per component, one piece of interaction code per component for keyboard, focus, and screen-reader behavior, and one framework-neutral module per component for its own state and rules. The plain HTML version, the web component, and the React component all use that same foundation instead of reimplementing it.</p>
@@ -45,4 +46,6 @@ ul { margin: 0 0 8pt 0; padding-left: 16pt; } li { margin: 0 0 4pt 0; }</style><
 <p><strong>The difference is the foundation.</strong> Rather than a new system aimed at a different set of surfaces, this proposal puts one foundation underneath all of them: a foundation shared by HTML, web components, and React, with the same tokens, styles, behavior, and component rules. That is what makes it one system rather than two — legacy PatternFly with a theme, and new work on a separate component system.</p>
 <h2>Considerations</h2>
 <p>This design assumes that writing the keyboard, focus, and screen-reader logic more than once per component is a cost worth removing. If that duplication is acceptable, two libraries sharing only tokens is a legitimate and cheaper option, and should be compared on its own terms rather than dismissed.</p>
-<p>Whether the duplication is worth removing is a business question rather than an architectural one, and it changes the recommendation more than any technical detail does.</p></body></html>
+<p>Whether the duplication is worth removing is a business question rather than an architectural one, and it changes the recommendation more than any technical detail does.</p>
+<h2>Supporting material</h2>
+<p>The analysis behind this proposal is in the design-system-eval repository (<a href="https://github.com/mcoker/design-system-eval">https://github.com/mcoker/design-system-eval</a>). It contains the amended problem statement, the comparison of each architecture, the independent judging memos, and an audit of the evaluation itself, including the strongest case against this recommendation.</p></body></html>

@@ -73,3 +73,7 @@ The alternative on the table draws a line between today's products and new work.
 This design assumes that writing the keyboard, focus, and screen-reader logic more than once per component is a cost worth removing. If that duplication is acceptable, two libraries sharing only tokens is a legitimate and cheaper option, and should be compared on its own terms rather than dismissed.
 
 Whether the duplication is worth removing is a business question rather than an architectural one, and it changes the recommendation more than any technical detail does.
+
+## Supporting material
+
+The analysis behind this proposal is in the design-system-eval repository (https://github.com/mcoker/design-system-eval). It contains the amended problem statement, the comparison of each architecture, the independent judging memos, and an audit of the evaluation itself, including the strongest case against this recommendation.
