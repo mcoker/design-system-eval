@@ -56,15 +56,13 @@ This is not a classification of what ships. Every component ships all three ways
 
 ## Why not web components only
 
-The alternative on the table draws a line between today's products and new work. Existing products stay on PatternFly React and receive a Felt theme, which is a new paint job on the old system. New work gets shadow-DOM web components. Nobody migrates, and that part is genuinely right.
+The alternative on the table draws a line between today's products and new work. The problem is what the split leaves out.
 
-The problem is what the split leaves out.
+**It has no React output.** OSC is a huge product, but it is not the only React application that will want to stay on React. Under a web-components-only system, not only are we telling them to use a legacy system with a theme instead of the new system we're building, we risk those teams either never joining Felt or just copying PatternFly and maintaining a fork. A design system that its largest consumers cannot adopt is **not a unified system**.
 
-**It has no React output.** OSC is the largest product, but it is not the only React application that will want to stay on React. Under a web-components-only system, every one of those teams either never joins Felt or copies it and maintains a fork. A design system that its largest consumers cannot adopt is not a unified system.
+**It gives up HTML and CSS.** Shadow DOM protects a component's internals, but it also puts the styling inside the component, where a team that writes its own markup cannot reach it. That costs a number of things. Teams already use HTML and CSS today and could keep using it with no rewrite. At least some RHDS consumers want it, and it serves them: a stylesheet performantly renders on the server, adds no component runtime, and does not shift the page while JavaScript loads. And PatternFly has a long, proven history of shipping HTML and CSS, which makes it one of the least speculative things in this discussion.
 
-**It gives up HTML and CSS.** Shadow DOM protects a component's internals, but it also puts the styling inside the component, where a team that writes its own markup cannot reach it. That costs three things. Teams already use HTML and CSS today and could keep using it with no rewrite. RHDS consumers want it, and it serves them: a stylesheet renders on the server, adds no component runtime, and does not shift the page while JavaScript loads. And PatternFly has a long, proven history of shipping HTML and CSS, which makes it one of the least speculative things in this discussion.
-
-**It is a second RHDS.** A web-components-only system that follows RHDS's architecture, with adjustments, is hard to tell apart from RHDS with a new name. If that is the intent, it should be said plainly. If it is not, the two systems need a shared foundation, and that foundation is what this proposal builds.
+**It leaves the relationship to RHDS unresolved.** A web-components-only system that follows RHDS's architecture, with adjustments, is close enough to RHDS that the difference needs stating. If the intent is a new system aimed at a different set of surfaces, that should be said. If it is a foundation shared by HTML, web components, and React, that foundation is what this proposal builds.
 
 ## Considerations
 
