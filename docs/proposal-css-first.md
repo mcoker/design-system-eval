@@ -1,8 +1,6 @@
 # Proposal: One Foundation, Three Ways to Consume It
 
-**Prepared for:** Leadership review
-**Date:** 1 December 2026
-**Ask:** Approve a four-week proof, not a build.
+Prepared for leadership review on 1 December 2026. The ask is to approve a four-week proof, not a full build.
 
 ## The recommendation
 
