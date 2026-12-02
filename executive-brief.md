@@ -1,7 +1,7 @@
 # Unified Design System: Findings and Recommendation
 
 **Prepared for:** Leadership review
-**Date:** 25 November 2026
+**Date:** 1 December 2026 (revision 2)
 **Ask:** Approve a four-week proof, not the full build.
 **Source materials:** https://github.com/mcoker/design-system-eval (private repository; reviewers have been granted access)
 
@@ -46,6 +46,12 @@ effort. Do not approve a full build or a catalog rewrite.
 This was done to stress-test the options before committing money, not to pick a
 vendor or a tool.
 
+A second, independent evaluation was then run against a restated problem
+statement, with two different proposal models and different option wording. It
+reached the same direction, and added one concrete idea we have adopted below:
+publish the shared rules as a written, testable specification rather than as
+informal conventions. Full working papers for both runs are in the repository.
+
 ---
 
 ## Where all the analysis agreed
@@ -82,6 +88,27 @@ to maintain alongside the two we already have.
 
 ---
 
+## A second, independent pass
+
+The restated problem statement and two different proposal models produced three
+results worth reporting:
+
+- **The direction held.** A different wording of the problem, a different option
+  list, and different models landed on the same architecture. That is stronger
+  evidence than either evaluation on its own.
+- **The unit of unification got sharper.** Instead of "shared primitives,"
+  describe the shared thing as a **published component contract**: the required
+  markup, states, keyboard and focus behavior, accessibility relationships,
+  style hooks, and a set of examples that either pass or fail. The contract is
+  what the three delivery models are tested against, and it is what an AI agent
+  can be held to. This is now part of the recommendation.
+- **The scores still do not settle anything.** The second run's top two paths
+  differed by 0.05 out of 5, and its ranking is not comparable to the first
+  run's because the statements and options differed. Treat both rankings as
+  directional. Nobody should choose a path because of a decimal.
+
+---
+
 ## Cost, in human terms
 
 | Path | Effort | Roughly |
@@ -112,7 +139,7 @@ a technical one, and it changes the answer more than any architecture detail.
 
 ## What we recommend approving
 
-A four-week proof with four parts:
+A four-week proof with five parts:
 
 1. Build the same two hard components — tabs and a dialog — three ways: plain
    HTML, web component, and React. Count how much code is genuinely shared and
@@ -122,11 +149,15 @@ A four-week proof with four parts:
 3. Test with actual screen readers — VoiceOver, NVDA, JAWS — not just automated
    tools, which catch roughly a third of accessibility problems.
 4. Time the work by task, so the next estimate is measured rather than guessed.
+5. Write the contract for those two components — the markup, states, behavior,
+   and at least one passing and one failing example — and check whether an AI
+   agent can generate a conforming example from it without hand-holding.
 
 **Pass criteria, agreed in advance:** one keyboard fix reaches all three
 versions without being rewritten; less than 20% of the interaction code is
 model-specific; both PatternFly versions coexist without visual regressions;
-screen-reader tests pass.
+screen-reader tests pass; a generated example passes the contract tests without
+being rewritten.
 
 **If it passes:** build one independently deployable product area and one
 marketing page. Expand only after measuring the real cost per component.
@@ -152,10 +183,12 @@ the right one — with evidence, and without having committed three years.
 ## Confidence and limits
 
 **High confidence:** the direction (shared foundation, separate components,
-narrowed HTML/CSS promise, prove-before-build).
+narrowed HTML/CSS promise, prove-before-build). It survived two independent
+evaluations with different statements, option lists, and models.
 
-**Low confidence:** any cost figure, any delivery date, and the choice between
-encapsulated and open web components.
+**Low confidence:** any cost figure, any delivery date, whether a written
+contract will actually be maintained, and the choice between encapsulated and
+open web components.
 
 **What we do not know:** how many components genuinely share the same behavior,
 what our consumers actually run (React versions, server rendering, plain HTML),
@@ -175,6 +208,9 @@ measured data or for the judgment of the engineers who will maintain the result.
 - **Design tokens:** the shared named values — colors, spacing, type sizes — that
   make two products look like one company.
 - **Component:** a reusable piece of interface, such as a button or a dialog.
+- **Contract:** the written, testable rules a component must follow — markup,
+  states, keyboard and focus behavior, accessibility properties, and style
+  hooks — plus examples that either pass or fail.
 - **React:** the JavaScript framework most of our product applications use.
 - **Web component:** a browser-native way to package a component so any
   framework can use it.

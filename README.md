@@ -279,7 +279,24 @@ models; check whether they recur before trusting the label.
 
 ## Using the prompts outside OpenCode
 
-Paste the contents of `problem-statement.md` where a prompt says "the user will
+Paste the contents of `problem-statement.md` where a prompt says "you will
 paste it," then paste the prompt. Ask the agent to return the document as one
 markdown block if it cannot write files, and save it under `proposals/`
 yourself.
+
+## Fork reviews
+
+`docs/reply-to-andrew-2026-12-01.md` reviews two branches of a fork
+(`codex/workflow-fairness`, `problem-framing`). It separates the workflow
+mechanisms worth adopting — randomized option order, deterministic scoring,
+blind-matrix-first judging, fidelity audit — from a problem-statement rewrite
+that drops clauses this repository's statement depends on (parity-optional, the
+definition of "Unified", the HTML/CSS mandate framing, the Q1/Q2 and staffing
+assumptions, and the concrete AI-friendliness criteria).
+
+Two conclusions from that review are reflected in `executive-brief.md`:
+
+- The direction survived an independently framed second evaluation. That
+  convergence is stronger evidence than either run alone.
+- Adopt **a versioned component contract plus conformance examples** as the
+  stated unit of unification. It is more testable than "shared primitives."
