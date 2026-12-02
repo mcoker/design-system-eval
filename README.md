@@ -18,11 +18,12 @@ short summary.
 | `04-prompt-judge.md` | Prompt to synthesize and score all proposals. |
 | `05-prompt-peer-review.md` | Optional anonymous peer critique before judging. |
 | `06-scorecard.md` | Score matrix template and aggregation rules. |
-| `opencode.jsonc` | Defines the `ds-proposal`, `ds-redteam`, and `ds-judge` agents and their permission boundaries. |
+| `07-prompt-fidelity-audit.md` | Prompt to audit a memo's arithmetic and claims without issuing a verdict. |
+| `opencode.jsonc` | Defines the `ds-proposal`, `ds-redteam`, `ds-judge`, and `ds-audit` agents and their permission boundaries. |
 | `proposals/` | All outputs. One file per run. |
 
 Commands live in `.opencode/commands/` and are available as `/ds-proposal`,
-`/ds-steelman`, `/ds-redteam`, `/ds-peer-review`, and `/ds-judge`.
+`/ds-steelman`, `/ds-redteam`, `/ds-peer-review`, `/ds-judge`, and `/ds-audit`.
 
 ## Models
 
@@ -205,15 +206,25 @@ Read the memos side by side:
 ### Round 6 — Fidelity audit (optional)
 
 A cheap, literal pass. Sonnet 5.5 is well suited to this and not to judging.
+It runs as its own agent so it cannot rewrite the memo it is checking.
 
 ```text
 /models  → Claude Sonnet 5.5
-/ds-judge fidelity-audit
+/ds-audit
 ```
 
-Give it one job: check the memo's score table and claims against what each
-proposal actually said, and flag anything in the memo that is not supported by
-the inputs. It must not issue a verdict.
+For the cross-check memo:
+
+```text
+/ds-audit cross-check
+```
+
+Give it one job: recompute the arithmetic, check every claim against what each
+proposal actually said, and flag anything that is not supported by the inputs.
+The `ds-audit` agent can only write `*fidelity-audit*.md`, so it cannot edit a
+memo, a proposal, or the scorecard. It must not issue a verdict.
+
+Output: `proposals/fidelity-audit.md`, or `proposals/fidelity-audit-<name>.md`.
 
 ## Scoring
 

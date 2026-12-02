@@ -33,6 +33,18 @@
         { "action": "shell", "resource": "*", "effect": "deny" },
         { "action": "question", "resource": "*", "effect": "deny" }
       ]
+    },
+    "ds-audit": {
+      "description": "Audits one decision memo's arithmetic, attribution, and citations without issuing a verdict",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*fidelity-audit*.md", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "deny" },
+        { "action": "grep", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" }
+      ]
     }
   }
 }
