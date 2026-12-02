@@ -37,6 +37,18 @@ HTML and CSS stay, and stay first-class. A stylesheet that a team can use with i
 
 What changes is the promise. CSS covers static content and controls the browser already knows how to behave: buttons, inputs, details, dialogs. Interactive widgets that need custom keyboard behavior, such as tabs, menus, and comboboxes, are delivered as components rather than as CSS you wire up yourself. That is a narrower promise, and we should state it out loud rather than let people discover it.
 
+## Why not web components only
+
+The alternative on the table splits the world in two. Existing products stay on PatternFly React and receive a Felt theme, which is a new paint job on the old system. New work gets shadow-DOM web components. Nobody migrates, and that part is genuinely right.
+
+The problem is what the split leaves out.
+
+**It has no React output.** OSC is the largest product, but it is not the only React application that will want to stay on React. Under a web-components-only system, every one of those teams either never joins Felt or copies it and maintains a fork. A design system that its largest consumers cannot adopt is not a unified system.
+
+**It gives up HTML and CSS.** Shadow DOM protects a component's internals, but it also puts the styling inside the component, where a team that writes its own markup cannot reach it. That costs three things. Teams already use HTML and CSS today and could keep using it with no rewrite. RHDS consumers want it, and it serves them: a stylesheet renders on the server, adds no component runtime, and does not shift the page while JavaScript loads. And PatternFly has a long, proven history of shipping HTML and CSS, which makes it the least speculative thing in this discussion.
+
+**It is a second RHDS.** A web-components-only system that follows RHDS's architecture, with adjustments, is hard to tell apart from RHDS with a new name. If that is the intent, it should be said plainly. If it is not, the two systems need a shared foundation, and that foundation is what this proposal builds.
+
 ## The one decision that is yours
 
 **Does the keyboard, focus, and screen-reader code have to be written once and used by all three versions, or is writing it more than once acceptable?**
