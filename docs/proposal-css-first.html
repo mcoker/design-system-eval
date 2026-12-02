@@ -6,7 +6,7 @@ p { margin: 0 0 7pt 0; } p.n { margin: 0 0 5pt 0; padding-left: 14pt; text-inden
 ul { margin: 0 0 8pt 0; padding-left: 16pt; } li { margin: 0 0 4pt 0; }</style></head><body><h1>Proposal: One Foundation, Three Ways to Consume It</h1>
 <p>Prepared for leadership review on 1 December 2026.</p>
 <h2>The recommendation</h2>
-<p>Build one shared foundation, and let each delivery model be a thin layer on top of it. The foundation is three things: one set of design tokens, one stylesheet per component, and one piece of interaction code per component. The plain HTML version, the web component, and the React component all use that same foundation instead of reimplementing it.</p>
+<p>Build one shared foundation, and let each delivery model be a thin layer on top of it. The foundation is four things: one set of design tokens, one stylesheet per component, one piece of interaction code per component for keyboard, focus, and screen-reader behavior, and one framework-neutral module per component for its own state and rules. The plain HTML version, the web component, and the React component all use that same foundation instead of reimplementing it.</p>
 <p>Do not try to make every component identical on every surface. Combine components where combining them genuinely helps, and say so plainly where it does not.</p>
 <h2>What &quot;unified&quot; means here</h2>
 <p class='n'>1. <strong>One token source.</strong> A single set of tokens, used by every surface.</p>
@@ -17,8 +17,14 @@ ul { margin: 0 0 8pt 0; padding-left: 16pt; } li { margin: 0 0 4pt 0; }</style><
 <li><strong>Tokens.</strong> One source, published as CSS custom properties. Every layer reads the same names.</li>
 <li><strong>Stylesheet.</strong> One per component, written against classes and attributes rather than page structure.</li>
 <li><strong>Interaction code.</strong> One file per component, holding the keyboard, focus, and screen-reader behavior.</li>
-<li><strong>Wrappers.</strong> The plain HTML version is the stylesheet plus that behavior file. The web component and the React component load them and add almost nothing of their own.</li>
+<li><strong>Core logic.</strong> One framework-neutral module per component, holding its own state and rules — step order and branching in a wizard, sorting and selection in a table — with no React and no DOM.</li>
+<li><strong>Wrappers.</strong> The plain HTML version is the stylesheet plus both shared modules. The web component and the React component load them and add almost nothing of their own.</li>
 </ul>
+<h2>Where business logic goes</h2>
+<p>A component is more than styling and keyboard handling. A multi-step wizard has step order, branching, and a rule about when the user may advance. A data table has sorting, filtering, selection, and column state. That is logic, and it should not be written twice.</p>
+<p>It goes in the core layer: a framework-neutral module per component, with no React and no DOM, holding the component&#x27;s own state and rules. The web component and the React component both bind to it and add only rendering and lifecycle. If a wizard&#x27;s step rules were reimplemented in each adapter, the components where duplication hurts most would be the ones the foundation did not cover.</p>
+<p>The line that keeps this sane: <strong>the component owns the mechanism, and the application owns the meaning.</strong> The wizard knows a step must pass before the user advances; the application decides what passing means. The table knows how to sort and select; the application owns the data, the permissions, and the row actions.</p>
+<p>Not every component needs all four layers. A button needs styling and behavior, not a state machine. A wizard and a table do. Components should be sorted by which layers they need before any are built. Crossing that line is how a design system turns into an application framework, which is the compromise the charter warns against.</p>
 <h2>Which DOM the web component uses</h2>
 <p>This needs to be explicit, because it changes what we can promise.</p>
 <p><strong>Web components use shadow DOM by default.</strong> That is what stops a page&#x27;s styles from breaking a component, and stops one component from breaking another. A few components need light DOM instead: anything that has to take part in a form, or be labelled by something outside it. Those are exceptions we name, not a second system.</p>

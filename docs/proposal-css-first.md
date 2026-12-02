@@ -4,7 +4,7 @@ Prepared for leadership review on 1 December 2026.
 
 ## The recommendation
 
-Build one shared foundation, and let each delivery model be a thin layer on top of it. The foundation is three things: one set of design tokens, one stylesheet per component, and one piece of interaction code per component. The plain HTML version, the web component, and the React component all use that same foundation instead of reimplementing it.
+Build one shared foundation, and let each delivery model be a thin layer on top of it. The foundation is four things: one set of design tokens, one stylesheet per component, one piece of interaction code per component for keyboard, focus, and screen-reader behavior, and one framework-neutral module per component for its own state and rules. The plain HTML version, the web component, and the React component all use that same foundation instead of reimplementing it.
 
 Do not try to make every component identical on every surface. Combine components where combining them genuinely helps, and say so plainly where it does not.
 
@@ -19,7 +19,18 @@ Do not try to make every component identical on every surface. Combine component
 - **Tokens.** One source, published as CSS custom properties. Every layer reads the same names.
 - **Stylesheet.** One per component, written against classes and attributes rather than page structure.
 - **Interaction code.** One file per component, holding the keyboard, focus, and screen-reader behavior.
-- **Wrappers.** The plain HTML version is the stylesheet plus that behavior file. The web component and the React component load them and add almost nothing of their own.
+- **Core logic.** One framework-neutral module per component, holding its own state and rules — step order and branching in a wizard, sorting and selection in a table — with no React and no DOM.
+- **Wrappers.** The plain HTML version is the stylesheet plus both shared modules. The web component and the React component load them and add almost nothing of their own.
+
+## Where business logic goes
+
+A component is more than styling and keyboard handling. A multi-step wizard has step order, branching, and a rule about when the user may advance. A data table has sorting, filtering, selection, and column state. That is logic, and it should not be written twice.
+
+It goes in the core layer: a framework-neutral module per component, with no React and no DOM, holding the component's own state and rules. The web component and the React component both bind to it and add only rendering and lifecycle. If a wizard's step rules were reimplemented in each adapter, the components where duplication hurts most would be the ones the foundation did not cover.
+
+The line that keeps this sane: **the component owns the mechanism, and the application owns the meaning.** The wizard knows a step must pass before the user advances; the application decides what passing means. The table knows how to sort and select; the application owns the data, the permissions, and the row actions.
+
+Not every component needs all four layers. A button needs styling and behavior, not a state machine. A wizard and a table do. Components should be sorted by which layers they need before any are built. Crossing that line is how a design system turns into an application framework, which is the compromise the charter warns against.
 
 ## Which DOM the web component uses
 
