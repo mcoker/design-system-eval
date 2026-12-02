@@ -76,4 +76,6 @@ Whether the duplication is worth removing is a business question rather than an 
 
 ## Supporting material
 
-The analysis behind this proposal is in the design-system-eval repository (https://github.com/mcoker/design-system-eval). It contains the amended problem statement, the comparison of each architecture, the independent judging memos, and an audit of the evaluation itself, including the strongest case against this recommendation.
+The analysis behind this proposal is in the design-system-eval repository, on the run/narrow-amended branch: https://github.com/mcoker/design-system-eval/tree/run/narrow-amended. It contains a thorough problem statement, a comparison of eight candidate architectures, two judging memos, and an audit of the evaluation itself.
+
+The strongest case against this recommendation is the steelman for a shadow-DOM web-component-first system. It argues that shadow DOM turns the styling contract from an advisory convention into an enforceable invariant, and that the guarantee is worth losing a standalone stylesheet for. It scored 2.75 against 3.90 and 3.70 for the CSS-first foundation, with the gap driven by migration cost and the loss of HTML and CSS support rather than any technical weakness. The audit confirms the weighted arithmetic and the shared ranking, but found that the primary memo reused the proposal author's own scores and misattributed some objections, so the result is a consistent signal rather than independent confirmation.
