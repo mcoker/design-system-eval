@@ -56,7 +56,7 @@ This is not a classification of what ships. Every component ships all three ways
 
 ## Why not web components only
 
-The alternative on the table splits the world in two. Existing products stay on PatternFly React and receive a Felt theme, which is a new paint job on the old system. New work gets shadow-DOM web components. Nobody migrates, and that part is genuinely right.
+The alternative on the table draws a line between today's products and new work. Existing products stay on PatternFly React and receive a Felt theme, which is a new paint job on the old system. New work gets shadow-DOM web components. Nobody migrates, and that part is genuinely right.
 
 The problem is what the split leaves out.
 
