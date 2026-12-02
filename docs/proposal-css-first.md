@@ -58,9 +58,11 @@ If it passes, we build one product area and one marketing page before expanding.
 
 ## The one decision that is yours
 
-**Is one shared interaction layer a requirement, or a preference?**
+**Does the keyboard, focus, and screen-reader code have to be written once and used by all three versions — or is writing it more than once acceptable?**
 
-If it is a preference, then two libraries sharing only tokens is a legitimate and much cheaper answer, and should be compared honestly rather than dismissed. If it is a requirement, the plan above follows, because that is the only way to prove the requirement is achievable.
+A practical way to answer it: when the same keyboard bug shows up in three places, is fixing it three times acceptable?
+
+If the answer is yes, then two libraries sharing only tokens is a legitimate and much cheaper answer, and should be compared honestly rather than dismissed. If the answer is no, the plan above follows, because that is the only way to prove the single copy is achievable.
 
 That is a business call, not a technical one, and it changes the answer more than any architecture detail.
 
