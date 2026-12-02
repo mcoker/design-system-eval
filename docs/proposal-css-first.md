@@ -36,7 +36,11 @@ Not every component needs all four layers. A button needs styling and behavior, 
 
 This needs to be explicit, because it changes what we can promise.
 
-**Web components use shadow DOM by default.** That is what stops a page's styles from breaking a component, and stops one component from breaking another. A few components need light DOM instead: anything that has to take part in a form, or be labelled by something outside it. Those are exceptions we name, not a second system.
+**Web components use shadow DOM by default.** That is what stops a page's styles from breaking a component, and stops one component from breaking another.
+
+Form controls and labels that cross the shadow boundary are the known hard case, and shadow DOM does not have to be given up for them. The established pattern, and the one the web-component proposal takes, is form-associated custom elements with `ElementInternals`: `setFormValue` for form submission, `internals.labels` and `ariaLabelledByElements` for a label that lives outside the component, and `delegatesFocus` for focus. Reflected ARIA properties resolve outward, which is the direction a shadow control needs to point at an external label, and they have been available in all four supported browsers since April 2025. Accessibility testing uses `axe-core` with the Web Components Community Group protocol, so cross-root semantics do not register as false positives.
+
+Light DOM stays as the fallback rather than the default: where a component's needs do not fit the platform path, or where a consumer genuinely has to own the markup. Those are named exceptions, not a second system.
 
 In both cases the component uses the **same stylesheet**. One file, attached to the page for plain HTML and to the component's own root for the web component, using a browser feature that has shipped in all four supported browsers for several years. The only difference between the two modes is where the sheet is attached and one root selector. I would not claim the file is byte-identical in both modes, but it is one file to maintain and one place to fix a bug.
 
