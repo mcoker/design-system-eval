@@ -62,7 +62,7 @@ The alternative on the table draws a line between today's products and new work.
 
 **It gives up HTML and CSS.** Shadow DOM protects a component's internals, but it also puts the styling inside the component, where a team that writes its own markup cannot reach it. That costs a number of things. Teams already use HTML and CSS today and could keep using it with no rewrite. At least some RHDS consumers want it, and it serves them: a stylesheet performantly renders on the server, adds no component runtime, and does not shift the page while JavaScript loads. And PatternFly has a long, proven history of shipping HTML and CSS, which makes it one of the least speculative things in this discussion.
 
-**The difference is the foundation.** Rather than a new system aimed at a different set of surfaces, this proposal puts one foundation underneath all of them: a foundation shared by HTML, web components, and React, with the same tokens, styles, behavior, and component rules. That is what makes it one system rather than a parallel one.
+**The difference is the foundation.** Rather than a new system aimed at a different set of surfaces, this proposal puts one foundation underneath all of them: a foundation shared by HTML, web components, and React, with the same tokens, styles, behavior, and component rules. That is what makes it one system rather than two — legacy products on PatternFly with a theme, and new work on a separate component system.
 
 ## Considerations
 
