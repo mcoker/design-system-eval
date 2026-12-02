@@ -1,5 +1,5 @@
 diff --git a/problem-statement.md b/problem-statement.md
-index 776e529..87bd057 100644
+index 776e529..d2811b2 100644
 --- a/problem-statement.md  (Andrew, codex/workflow-fairness 80ab1ae)
 +++ b/problem-statement.md  (amended)
 @@ -4,6 +4,20 @@
@@ -63,18 +63,23 @@ index 776e529..87bd057 100644
  
  ## Candidate paths
  
-@@ -33,8 +60,8 @@ These paths are candidates, not preferences. The order below is not meaningful.
+@@ -33,8 +60,13 @@ These paths are candidates, not preferences. The order below is not meaningful.
  
  1. **Tokens and targeted bridges.** Keep RHDS and PatternFly largely as they are. Share a token set and invest only in narrow bridges for the highest-friction seams.
  2. **React-first shared behavior core.** Use React as the primary authoring model, with a shared behavior layer and adapters for HTML and web components where needed.
 -3. **Light-DOM web-component-first.** Standardize on light-DOM web components, with React and HTML adapters where needed.
 -4. **Shadow-DOM web-component-first.** Standardize on Lit or similar shadow-DOM web components, with React and HTML adapters where needed.
 +3. **Light-DOM web-component-first.** Standardize on light-DOM web components, with React and HTML adapters where needed. Styles remain consumable as a standalone CSS layer, so this path keeps the HTML/CSS model closest to its current form.
-+4. **Shadow-DOM web-component-first.** Standardize on Lit or similar shadow-DOM web components, with React and HTML adapters where needed. Styles live inside each component's shadow root and are never loadable outside it, so HTML consumers use the components rather than authoring their own markup against a published stylesheet. This path narrows the styles deliverable.
++4. **Shadow-DOM web-component-first.** Standardize on Lit or similar shadow-DOM web components, with React and HTML adapters where needed. Styles live inside each component's shadow root and are never loadable outside it, so HTML consumers use the components rather than authoring their own markup against a published stylesheet. This path narrows the styles deliverable. As its proponents describe it, the path commits to:
++
++   - **Customization through the standard shadow-DOM interfaces only** — slots, `::part`, and CSS custom properties — in a deliberately restricted form. Access to light DOM is not offered as a customization route.
++   - **Theming through custom properties**, plus container style queries where browser support allows (for example `--is-high-contrast-theme: true` for component-specific overrides).
++   - **Migration cost for non-React hosts falls largely on consumers.** Drupal, plain-HTML, and other hosts that currently import PatternFly CSS to style their own markup would move to consuming components, at their own cost, with agent-written helpers and skills expected to offset it. Proposals must estimate that cost rather than assume it away.
++   - **Components that cannot be encapsulated** would use platform primitives such as the Popover and Dialog APIs, or controlled escape hatches like RHDS's tooltip, which moves slotted content into a manually positioned light-DOM element. Proposals should say how many components need that, and what it does to the styles guarantee.
  5. **CSS-first shared foundation.** Build a shared CSS and behavior foundation, with HTML, web-component, and React adapters.
  6. **External headless foundation.** Use an external headless behavior library behind an internal contract, with adapters for HTML, web components, and React.
  
-@@ -46,24 +73,30 @@ Score each path 1–5 against these weighted criteria:
+@@ -46,24 +78,30 @@ Score each path 1–5 against these weighted criteria:
  
  | Criterion | Weight |
  | --- | --- |
@@ -96,9 +101,10 @@ index 776e529..87bd057 100644
  1. Evaluate every listed path and at least one additional path.
  2. Rank the paths and recommend one.
 -3. State the unit of unification and what it buys beyond shared tokens.
-+3. State the unit of unification and what it buys beyond shared tokens. Say how your recommendation satisfies each of the three parts of "unified," including what you assume "one experience" requires.
- 4. Explain how CSS and behavior are delivered across HTML, light DOM, and shadow DOM.
+-4. Explain how CSS and behavior are delivered across HTML, light DOM, and shadow DOM.
 -5. State whether CSS ships as one bundle or per component/feature.
++3. State the unit of unification and what it buys beyond shared tokens. Say how your recommendation satisfies each of the three parts of "unified," including what you assume "one experience" requires.
++4. Explain how CSS and behavior are delivered across HTML, light DOM, and shadow DOM. State which customization surface is guaranteed (slots, `::part`, custom properties), which is refused, and how a consumer requests a new one.
 +5. State whether CSS ships as one bundle or per component/feature, and how model-specific styles are scoped so they cannot leak into components that do not implement the corresponding behavior.
  6. Identify the top three risks and mitigations.
  7. Sketch a migration path that supports mixed PatternFly major versions.
