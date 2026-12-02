@@ -62,28 +62,10 @@ The alternative on the table draws a line between today's products and new work.
 
 **It gives up HTML and CSS.** Shadow DOM protects a component's internals, but it also puts the styling inside the component, where a team that writes its own markup cannot reach it. That costs a number of things. Teams already use HTML and CSS today and could keep using it with no rewrite. At least some RHDS consumers want it, and it serves them: a stylesheet performantly renders on the server, adds no component runtime, and does not shift the page while JavaScript loads. And PatternFly has a long, proven history of shipping HTML and CSS, which makes it one of the least speculative things in this discussion.
 
-**It leaves the relationship to RHDS unresolved.** A web-components-only system that follows RHDS's architecture, with adjustments, is close enough to RHDS that the difference needs stating. If the intent is a new system aimed at a different set of surfaces, that should be said. If it is a foundation shared by HTML, web components, and React, that foundation is what this proposal builds.
+**The difference is the foundation.** Rather than a new system aimed at a different set of surfaces, this proposal puts one foundation underneath all of them: a foundation shared by HTML, web components, and React, with the same tokens, styles, behavior, and component rules. That is what makes it one system rather than a parallel one.
 
 ## Considerations
 
 This design assumes that writing the keyboard, focus, and screen-reader logic more than once per component is a cost worth removing. If that duplication is acceptable, two libraries sharing only tokens is a legitimate and cheaper option, and should be compared on its own terms rather than dismissed.
 
 Whether the duplication is worth removing is a business question rather than an architectural one, and it changes the recommendation more than any technical detail does.
-
-## What we are not doing
-
-- Not rebuilding either existing system.
-- Not changing the visual design.
-- Not dropping HTML and CSS support.
-- Not committing to a delivery date, a headcount, or the full component catalog.
-- Not migrating products.
-
-## Where we would start
-
-Not with the full catalog. Two components, a card and tabs, built three ways each and placed on one page that also loads PatternFly v5, PatternFly v6, RHDS, and a Drupal-style reset. That is enough to show whether one keyboard fix really reaches all three versions, and whether the page holds together when both PatternFly versions are present.
-
-It is a small, bounded first step. If it works, the rest follows the same shape. If it does not, we find out before the catalog is committed, which is the point.
-
-## What this will not settle
-
-Two facts are still unknown, and neither can be resolved by architecture discussion. The first is how many teams actually write their own markup against our CSS today, and how much that would cost them to change. The second is how much the two component sets genuinely overlap. Both are answered by looking at real code and real consumers, not by choosing an architecture.
