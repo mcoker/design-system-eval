@@ -40,8 +40,8 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em;
 <p>The trade-off is real: shadow DOM hides a component&#x27;s internals, so customization from outside has to go through CSS custom properties and a published list of named parts. That surface should be small, documented, and versioned.</p>
 <h2>The CSS deliverable</h2>
 <p>HTML and CSS are a first-class deliverable. A stylesheet a team can use with its own markup is genuinely valuable, and the system keeps it.</p>
-<p>The stylesheet serves content and the controls the browser already implements: buttons, inputs, details, dialogs. It does not provide the keyboard and focus logic for tabs, menus, and comboboxes. For those, the stylesheet provides the styling and a component provides the behavior.</p>
-<p>Every component still ships all three ways: plain HTML and CSS, web component, and React. The narrower promise applies only to the stylesheet used alone, with a team&#x27;s own markup and JavaScript.</p>
+<p>A team can use the stylesheet alone, or add the behavior and rules files alongside it. Those files are plain JavaScript or TypeScript, so a script tag is all it takes, and the components work without a web component or a React component.</p>
+<p>Every component ships all three ways: plain HTML and CSS, web component, and React. The stylesheet alone still covers content and the controls the browser already implements; the narrower promise applies only when a team uses it with no script at all.</p>
 <h2>Assumptions</h2>
 <p>This design assumes that writing the keyboard, focus, and screen-reader logic more than once per component is a cost worth removing. Whether it is worth removing is a business question rather than an architectural one, and it changes the recommendation more than any technical detail.</p>
 <h2>Background</h2>

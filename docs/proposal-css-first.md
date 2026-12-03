@@ -58,9 +58,9 @@ The trade-off is real: shadow DOM hides a component's internals, so customizatio
 
 HTML and CSS are a first-class deliverable. A stylesheet a team can use with its own markup is genuinely valuable, and the system keeps it.
 
-The stylesheet serves content and the controls the browser already implements: buttons, inputs, details, dialogs. It does not provide the keyboard and focus logic for tabs, menus, and comboboxes. For those, the stylesheet provides the styling and a component provides the behavior.
+A team can use the stylesheet alone, or add the behavior and rules files alongside it. Those files are plain JavaScript or TypeScript, so a script tag is all it takes, and the components work without a web component or a React component.
 
-Every component still ships all three ways: plain HTML and CSS, web component, and React. The narrower promise applies only to the stylesheet used alone, with a team's own markup and JavaScript.
+Every component ships all three ways: plain HTML and CSS, web component, and React. The stylesheet alone still covers content and the controls the browser already implements; the narrower promise applies only when a team uses it with no script at all.
 
 ## Assumptions
 
