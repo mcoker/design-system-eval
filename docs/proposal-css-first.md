@@ -14,6 +14,12 @@ Not every component needs to exist on every surface. Combine components where co
 2. **Consolidated components.** Components combined where it serves users. Where a component cannot sensibly be combined, it stays specific to one surface, as a decision we record and defend rather than a default.
 3. **One experience.** The same behavior and the same look for the same component. Not necessarily the same list of components on every surface, and not one-to-one parity with the old systems.
 
+## React is a deliverable
+
+OSC is a large product, and it will not be the only React application that stays on React. Those teams need what every other team gets — the same tokens, styles, and behavior — in native React, with no wrapper, no second technology, and no migration. React is one of the three deliverables, with the same standing as the other two.
+
+Unified means the largest consumers can adopt it without changing how they build.
+
 ## How the pieces fit together
 
 - **Tokens.** One source, published as CSS custom properties. Every layer reads the same names.
