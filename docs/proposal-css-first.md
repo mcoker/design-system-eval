@@ -24,8 +24,8 @@ Unified means the largest consumers can adopt it without changing how they build
 
 - **Tokens.** One source, published as CSS custom properties. Every layer reads the same names.
 - **Stylesheet.** One per component, written against classes and attributes rather than page structure.
-- **Interaction code.** One file per component, holding the keyboard, focus, and screen-reader behavior.
-- **Core logic.** One framework-neutral module per component, holding its own state and rules — step order and branching in a wizard, sorting and selection in a table — with no React and no DOM.
+- **Behavior file.** One per component, holding the keyboard, focus, and screen-reader behavior.
+- **Rules file.** One per component, holding its own state and rules — step order and branching in a wizard, sorting and selection in a table — with no React and no DOM.
 - **Wrappers.** The plain HTML version is the stylesheet plus both shared modules. The web component and the React component load them and add almost nothing of their own.
 
 Every layer targets WCAG 2.2 AA in every supported mode. Because the keyboard, focus, and screen-reader behavior is written once and shared, accessibility is a property of the foundation rather than something each adapter re-earns.
