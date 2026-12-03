@@ -4,7 +4,7 @@ This document proposes one shared foundation for the three delivery models the M
 
 ## The recommendation
 
-Build one shared foundation, and let each delivery model be a thin layer on top of it. The foundation is four things: one set of design tokens, one stylesheet per component, one piece of interaction code per component for keyboard, focus, and screen-reader behavior, and one framework-neutral module per component for its own state and rules. The plain HTML version, the web component, and the React component all use that same foundation instead of reimplementing it.
+Build one shared foundation, and let each delivery model be a thin layer on top of it. The foundation is four things: one set of design tokens, one stylesheet per component, one behavior file per component for keyboard, focus, and screen-reader behavior, and one rules file per component for its own state and logic. The behavior and rules files are plain JavaScript or TypeScript, with no framework dependency. The plain HTML version, the web component, and the React component all use that same foundation instead of reimplementing it.
 
 Not every component needs to exist on every surface. Combine components where combining them genuinely helps, and say so plainly where it does not.
 
